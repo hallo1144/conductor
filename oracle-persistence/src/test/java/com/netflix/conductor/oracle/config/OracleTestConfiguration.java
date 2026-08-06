@@ -12,7 +12,6 @@
  */
 package com.netflix.conductor.oracle.config;
 
-import java.nio.file.Paths;
 import java.time.Duration;
 
 import javax.sql.DataSource;
@@ -50,8 +49,9 @@ public class OracleTestConfiguration {
         OracleContainer oracleContainer =
                 new OracleContainer(
                         DockerImageName.parse(
-                                // "oracleinanutshell/oracle-xe-11g"));
-                                OraclePersistenceTestConstants.ORAGE_DOCKER_IMAGE_11G_XE));
+                                        // "oracleinanutshell/oracle-xe-11g"));
+                                        OraclePersistenceTestConstants.ORAGE_DOCKER_IMAGE_11G_XE)
+                                .asCompatibleSubstituteFor("gvenzl/oracle-xe"));
         // OraclePersistenceTestConstants.ORAGE_DOCKER_IMAGE_18C_XE)); // To be enabled once Github
         // Actions supports Oracle 18 XE based CICD
         oracleContainer
@@ -97,11 +97,11 @@ public class OracleTestConfiguration {
     }
 
     private void flywayMigrate(DataSource dataSource) {
-
-        Flyway flyway = new Flyway();
-        flyway.setLocations(Paths.get("db", "migration_oracle").toString());
-        flyway.setDataSource(dataSource);
-        flyway.migrate();
+        Flyway.configure()
+                .locations("classpath:db/migration")
+                .dataSource(dataSource)
+                .load()
+                .migrate();
     }
 
     @Bean

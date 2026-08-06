@@ -1,7 +1,23 @@
 ![Conductor](docs/img/logo.svg)
 
-[![Github release](https://img.shields.io/github/v/release/conductor-oss/conductor.svg)](https://GitHub.com/Netflix/conductor-oss/releases)
+[![GitHub release](https://img.shields.io/github/v/release/itttm/conductor.svg)](https://github.com/itttm/conductor/releases)
 [![License](https://img.shields.io/github/license/conductor-oss/conductor.svg)](http://www.apache.org/licenses/LICENSE-2.0)
+
+## Conductor Oracle fork
+
+This repository is an Oracle-enabled fork of Conductor OSS. Its immutable upstream
+base is [`conductor-oss/conductor` `v3.21.3`](https://github.com/conductor-oss/conductor/tree/v3.21.3)
+at commit `9da6a4ebdbd76f0b095aed2c26dad5a02b4ae795`.
+
+- Long-lived development branch: `v3.21.3-oracle`
+- Development version: `3.21.3-oracle-SNAPSHOT`
+- Release tags: `v3.21.3-oracle.N`
+- Distribution: executable server JAR and SHA-256 checksum in
+  [GitHub Releases](https://github.com/itttm/conductor/releases)
+- Development and release process: [DEVELOPMENT.md](DEVELOPMENT.md)
+
+Oracle is the server persistence backend in this fork. Redis remains the queue and
+workflow lock backend, and Elasticsearch 7 remains the indexing backend.
 
 
 Conductor is a platform _originally_ created at Netflix to orchestrate microservices and events.
@@ -26,7 +42,7 @@ Show support for the Conductor OSS.  Please help spread the awareness by starrin
 Follow the steps below to launch the docker container:
 
 ```shell
-docker compose -f docker/docker-compose.yaml up
+docker compose -f docker/docker-compose-oracle.yaml up --build
 ```
 * Navigate to http://localhost:5000 once the container starts to launch UI.
 * APIs are accessible at http://localhost:8080
@@ -34,25 +50,24 @@ docker compose -f docker/docker-compose.yaml up
 
 ## Database Requirements
 
-* The default persistence used is Redis
-* The indexing backend is [Elasticsearch](https://www.elastic.co/) (7.x)
+* Persistence: Oracle
+* Queue and workflow locks: Redis
+* Indexing: [Elasticsearch](https://www.elastic.co/) 7.x
 
 ## Configuration for various database backends
 
-| Backend        | Configuration                                                                         |
-|----------------|---------------------------------------------------------------------------------------|
-| Redis + ES7    | [config-redis.properties](docker/server/config/config-redis.properties)               |
-| Postgres       | [config-postgres.properties](docker/server/config/config-postgres.properties)         |
-| Postgres + ES7 | [config-postgres-es7.properties](docker/server/config/config-postgres-es7.properties) |
-| MySQL + ES7    | [config-mysql.properties](docker/server/config/config-mysql.properties)               |
+| Backend | Configuration |
+|---|---|
+| Oracle + Redis + ES7 | [config-oracle.properties](docker/server/config/config-oracle.properties) |
 
 ## Other Requirements
 * JDK 17+
 * UI requires Node 14 to build. Earlier Node versions may work but are untested.
 
 ###  Building From Source
-If you wish to build your own distribution, you can run ```./gradlew build``` from this project that products the runtime artifacts.
-The runnable server is in server/ module.
+Run `./gradlew :conductor-server:bootJar` to build the executable server JAR in
+`server/build/libs/`. For the full Oracle validation command and the GitHub Release
+procedure, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Conductor OSS Roadmap
 [See the roadmap for the Conductor](ROADMAP.md)

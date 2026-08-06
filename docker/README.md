@@ -1,51 +1,26 @@
+# Conductor Oracle Docker environment
 
-# Conductor Docker Builds
+This fork ships one supported local stack:
 
-## Pre-built docker images
+| Component | Implementation |
+| --- | --- |
+| Conductor persistence | Oracle XE 21.3 |
+| Queue and workflow locks | Redis 6.2 |
+| Workflow indexing | Elasticsearch 7.17 |
+| Server and UI | Built from this repository |
 
-Conductor server with support for the following backend:
-1. Redis
-2. Postgres
-3. Mysql
-4. Cassandra
+The server image source is [server/Dockerfile](server/Dockerfile), and the runtime
+configuration is [server/config/config-oracle.properties](server/config/config-oracle.properties).
 
-### Docker File for Server and UI
+From the repository root, run:
 
-[Docker Image Source for Server with UI](server/Dockerfile)
+```bash
+docker compose -f docker/docker-compose-oracle.yaml up --build
+```
 
-### Configuration Guide for Conductor Server
-Conductor uses a persistent store for managing state.  
-The choice of backend is quite flexible and can be configured at runtime using `conductor.db.type` property.
+The compose project persists Oracle and Elasticsearch data in named volumes. A normal
+`docker compose ... down` keeps the data; adding `--volumes` deletes the local database
+and index volumes.
 
-Refer to the table below for various supported backend and required configurations to enable each of them.
-
-> [!IMPORTANT]
-> 
-> See [config.properties](docker/server/config/config.properties) for the required properties for each of the backends.
->
-> | Backend    | Property                           |
-> |------------|------------------------------------|
-> | postgres   | conductor.db.type=postgres         |
-> | redis      | conductor.db.type=redis_standalone |
-> | mysql      | conductor.db.type=mysql            |
-> | cassandra  | conductor.db.type=cassandra        |    
->
-
-Conductor using Elasticsearch for indexing the workflow data.  
-Currently, Elasticsearch 6 and 7 are supported.
-
-We welcome community contributions for other indexing backends.
-
-**Note:** Docker images use Elasticsearch 7.
-
-## Helm Charts
-TODO: Link to the helm charts
-
-## Run Docker Compose Locally
-### Use the docker-compose to bring up the local conductor server.
-
-| Docker Compose                                               | Description                |
-|--------------------------------------------------------------|----------------------------|
-| [docker-compose.yaml](docker-compose.yaml)                   | Redis + Elasticsearch 7    |
-| [docker-compose-postgres.yaml](docker-compose-postgres.yaml) | Postgres + Elasticsearch 7 |
-| [docker-compose-mysql.yaml](docker-compose-mysql.yaml)    | Mysql + Elasticsearch 7    |
+See [../DEVELOPMENT.md](../DEVELOPMENT.md) for ports, tests, branch policy, and the
+GitHub Release process.

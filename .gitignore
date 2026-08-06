@@ -32,7 +32,7 @@ secrets/signing-key
 lib/
 build/
 */build/
+/dist/
 
 # asdf version file
 .tool-versions
-
