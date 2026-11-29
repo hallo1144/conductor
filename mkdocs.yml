@@ -1,7 +1,7 @@
 site_name: Conductor Documentation
 site_description: Conductor is a platform created to orchestrate workflows that span across microservices.
-repo_url: https://github.com/conductor-oss/conductor
-site_url: https://conductor-oss.github.io/conductor
+repo_url: https://github.com/itttm/conductor
+site_url: https://itttm.github.io/conductor/
 edit_uri: ''
 strict: false
 use_directory_urls: false
@@ -110,6 +110,8 @@ nav:
       - documentation/clientsdks/go-sdk.md
       - documentation/clientsdks/python-sdk.md
       - documentation/clientsdks/js-sdk.md
+  - Oracle Fork:
+    - oracle-architecture/README.md
   - Resources:
     - Contributing: resources/contributing.md
     - Code of Conduct: https://orkes.io/orkes-conductor-community-code-of-conduct
